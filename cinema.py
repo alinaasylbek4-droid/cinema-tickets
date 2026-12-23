@@ -22,5 +22,7 @@ class Session:
     def book(self, row, seat):
         if not self.is_valid(row, seat):
             return f"Қате орын: {row}-қатар, {seat}-орын"
+        if not self.is_free(row, seat):
+            return f"Орын бос емес: {row}-қатар, {seat}-орын"
         self.booked.add((row, seat))
         return f"Брондалды: {row}-қатар, {seat}-орын"
