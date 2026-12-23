@@ -2,6 +2,7 @@ import tkinter as tk
 from tkinter import ttk
 
 from cinema import Session
+import database
 
 SCHEDULE = {
     "Томирис": {"10:00": 1, "14:00": 2, "18:00": 2},
@@ -19,6 +20,7 @@ sessions = {(movie, time): Session(movie, time, hall)
             for movie, times in SCHEDULE.items()
             for time, hall in times.items()}
 
+database.load(sessions)
 window = tk.Tk()
 window.title("Кинотеатр билеттері")
 window.configure(bg=BG, padx=30, pady=20)
@@ -71,6 +73,8 @@ def change_movie(event=None):
 
 def choose(row, seat):
     result = current().book(row, seat)
+    if result.startswith("Брондалды"):
+        database.save(movie_box.get(), time_box.get(), row, seat)
     show_session()
     color = "#15803d" if result.startswith("Брондалды") else "#dc2626"
     status.config(text=result, fg=color)
