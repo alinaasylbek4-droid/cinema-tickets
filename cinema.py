@@ -12,3 +12,15 @@ class Session:
 
     def info(self):
         return f"{self.movie}, {self.time}, {self.hall}-зал"
+
+    def is_valid(self, row, seat):
+        return 1 <= row <= self.rows and 1 <= seat <= self.seats_per_row
+
+    def is_free(self, row, seat):
+        return self.is_valid(row, seat) and (row, seat) not in self.booked
+
+    def book(self, row, seat):
+        if not self.is_valid(row, seat):
+            return f"Қате орын: {row}-қатар, {seat}-орын"
+        self.booked.add((row, seat))
+        return f"Брондалды: {row}-қатар, {seat}-орын"
